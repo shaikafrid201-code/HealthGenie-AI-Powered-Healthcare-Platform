@@ -56,7 +56,7 @@ A full-stack healthcare platform with AI chat, voice interaction, bilingual (Eng
 | Layer | Technology |
 |-------|-----------|
 | Frontend | React 18, Vite, Tailwind CSS, Axios, Recharts, React Router v6 |
-| Backend | Java 17, Spring Boot 3.2, Spring Security, JPA/Hibernate, JWT |
+| Backend | Java 25, Spring Boot 3.5.16, Spring Security, JPA/Hibernate, JWT |
 | AI | Ollama (phi3:mini) local; OpenAI GPT-4 configurable fallback |
 | OCR | Tesseract v5 via Tess4J, PDFBox (PDF page rendering) |
 | Database | MySQL 8 |
@@ -68,7 +68,7 @@ A full-stack healthcare platform with AI chat, voice interaction, bilingual (Eng
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| Java | 17+ | |
+| Java | 25 | |
 | Maven | 3.9+ | |
 | Node.js | 18+ | |
 | MySQL | 8+ | Database name: `healthcare_db` |
