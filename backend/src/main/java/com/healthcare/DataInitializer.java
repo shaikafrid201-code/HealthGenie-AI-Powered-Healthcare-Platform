@@ -7,6 +7,7 @@ import com.healthcare.repository.HealthProfileRepository;
 import com.healthcare.repository.RoleRepository;
 import com.healthcare.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -26,6 +27,9 @@ public class DataInitializer implements CommandLineRunner {
     private final HealthProfileRepository healthProfileRepository;
     private final PasswordEncoder passwordEncoder;
 
+    @Value("${app.seed-test-users:true}")
+    private boolean seedTestUsers;
+
     @Override
     public void run(String... args) {
         // Create roles
@@ -33,10 +37,11 @@ public class DataInitializer implements CommandLineRunner {
         Role doctorRole = createRoleIfNotExists(Role.RoleName.ROLE_DOCTOR);
         Role adminRole = createRoleIfNotExists(Role.RoleName.ROLE_ADMIN);
 
-        // Create test users
-        createTestUserIfNotExists("patient1", "patient@test.com", "password123", "John Patient", patientRole);
-        createTestUserIfNotExists("doctor1", "doctor@test.com", "password123", "Dr. Jane Smith", doctorRole);
-        createTestUserIfNotExists("admin1", "admin@test.com", "password123", "Admin User", adminRole);
+        if (seedTestUsers) {
+            createTestUserIfNotExists("patient1", "patient@test.com", "password123", "John Patient", patientRole);
+            createTestUserIfNotExists("doctor1", "doctor@test.com", "password123", "Dr. Jane Smith", doctorRole);
+            createTestUserIfNotExists("admin1", "admin@test.com", "password123", "Admin User", adminRole);
+        }
     }
 
     private Role createRoleIfNotExists(Role.RoleName roleName) {

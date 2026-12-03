@@ -37,10 +37,10 @@ public class MedicalReport {
     @Column(name = "file_type")
     private String fileType;
 
-    @Column(name = "extracted_text", columnDefinition = "LONGTEXT")
+    @Column(name = "extracted_text", columnDefinition = "TEXT")
     private String extractedText;
 
-    @Column(name = "ai_explanation", columnDefinition = "LONGTEXT")
+    @Column(name = "ai_explanation", columnDefinition = "TEXT")
     private String aiExplanation;
 
     @Column(name = "report_date")

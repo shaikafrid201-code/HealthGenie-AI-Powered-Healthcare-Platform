@@ -24,8 +24,7 @@ public class PatientSuiteState {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @Lob
-    @Column(name = "state_json", columnDefinition = "LONGTEXT")
+    @Column(name = "state_json", columnDefinition = "TEXT")
     private String stateJson;
 
     @CreationTimestamp
