@@ -21,7 +21,7 @@ services:
         sync: false
       - key: OPENAI_MODEL
         value: gpt-4o-mini
-      - key: GROQ_API_KEY
+      - key: GROQ_API
         sync: false
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
