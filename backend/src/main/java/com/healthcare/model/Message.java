@@ -35,7 +35,7 @@ public class Message {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @Column(name = "structured_response", columnDefinition = "JSON")
+    @Column(name = "structured_response", columnDefinition = "TEXT")
     private String structuredResponse;
 
     @CreationTimestamp

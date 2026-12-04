@@ -17,6 +17,8 @@ frontend/.vite/
 .env.production
 backend/.env
 frontend/.env
+.vercel
+frontend/.vercel
 
 # IDE files
 .idea/

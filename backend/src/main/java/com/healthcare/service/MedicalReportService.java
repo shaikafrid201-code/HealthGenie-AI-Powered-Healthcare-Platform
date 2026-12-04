@@ -59,10 +59,11 @@ public class MedicalReportService {
             String extension = originalFilename != null
                     ? originalFilename.substring(originalFilename.lastIndexOf(".")) : ".jpg";
             String uniqueFilename = UUID.randomUUID().toString() + extension;
-            String filePath = uploadDirectory + uniqueFilename;
+            Path targetPath = uploadPath.resolve(uniqueFilename);
+            String filePath = targetPath.toString();
 
             // Save file
-            Files.copy(file.getInputStream(), Paths.get(filePath), StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
 
             // Extract text using OCR
             log.info("Starting OCR extraction for file: {}", uniqueFilename);
