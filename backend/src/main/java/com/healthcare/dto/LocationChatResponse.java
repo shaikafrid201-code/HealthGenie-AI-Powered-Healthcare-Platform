@@ -24,7 +24,7 @@ public class LocationChatResponse {
     @AllArgsConstructor
     public static class DoctorDTO {
 
-        private Long id;
+        private String id;
         private String name;
         private String specialization;
         private String distance; // e.g. "2.4 km"

@@ -2,8 +2,7 @@ package com.healthcare.repository;
 
 import com.healthcare.model.ChatSession;
 import com.healthcare.model.User;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -12,17 +11,15 @@ import java.util.List;
  * Repository for ChatSession entity operations
  */
 @Repository
-public interface ChatSessionRepository extends JpaRepository<ChatSession, Long> {
+public interface ChatSessionRepository extends MongoRepository<ChatSession, String> {
 
     List<ChatSession> findByUserOrderByCreatedAtDesc(User user);
 
     List<ChatSession> findByUserAndIsActiveOrderByLastMessageAtDesc(User user, Boolean isActive);
 
     Long countByUser(User user);
-
-    @Query("SELECT COUNT(c) FROM ChatSession c WHERE c.isEmergency = true")
-    Long countEmergencySessions();
-
-    @Query("SELECT c FROM ChatSession c ORDER BY c.lastMessageAt DESC")
-    List<ChatSession> findAllOrderByLastMessageAtDesc();
+    Long countByIsEmergencyTrue();
+    default Long countEmergencySessions() { return countByIsEmergencyTrue(); }
+    List<ChatSession> findAllByOrderByLastMessageAtDesc();
+    default List<ChatSession> findAllOrderByLastMessageAtDesc() { return findAllByOrderByLastMessageAtDesc(); }
 }

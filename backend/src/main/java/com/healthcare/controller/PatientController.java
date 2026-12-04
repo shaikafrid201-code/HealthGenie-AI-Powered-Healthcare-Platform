@@ -141,7 +141,7 @@ public class PatientController {
         try {
             User currentUser = authService.getCurrentUser();
 
-            Long doctorId = Long.valueOf(body.get("doctorId").toString());
+            String doctorId = body.get("doctorId").toString();
             User doctor = userRepository.findById(doctorId)
                     .orElseThrow(() -> new RuntimeException("Doctor not found"));
 
@@ -171,7 +171,7 @@ public class PatientController {
 
     @DeleteMapping("/appointments/{id}")
     @PreAuthorize("hasRole('PATIENT')")
-    public ResponseEntity<?> cancelAppointment(@PathVariable Long id) {
+    public ResponseEntity<?> cancelAppointment(@PathVariable String id) {
         try {
             User currentUser = authService.getCurrentUser();
             Appointment appt = appointmentRepository.findById(id)

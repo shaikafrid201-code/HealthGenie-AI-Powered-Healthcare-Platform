@@ -14,8 +14,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class ChatResponse {
 
-    private Long messageId;
-    private Long sessionId;
+    private String messageId;
+    private String sessionId;
     private String response;
     private String responseTelugu;
     private StructuredResponse structuredResponse;

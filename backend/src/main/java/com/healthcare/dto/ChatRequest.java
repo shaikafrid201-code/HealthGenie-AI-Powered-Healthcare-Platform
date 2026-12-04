@@ -14,7 +14,7 @@ import jakarta.validation.constraints.NotBlank;
 @AllArgsConstructor
 public class ChatRequest {
     
-    private Long sessionId;
+    private String sessionId;
     
     @NotBlank(message = "Message is required")
     private String message;

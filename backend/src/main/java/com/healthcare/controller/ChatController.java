@@ -88,7 +88,7 @@ public class ChatController {
      */
     @GetMapping("/sessions/{sessionId}/messages")
     @PreAuthorize("hasRole('PATIENT')")
-    public ResponseEntity<?> getSessionMessages(@PathVariable Long sessionId) {
+    public ResponseEntity<?> getSessionMessages(@PathVariable String sessionId) {
         try {
             User currentUser = authService.getCurrentUser();
             List<Message> messages = chatService.getSessionMessages(sessionId, currentUser);
@@ -120,7 +120,7 @@ public class ChatController {
      */
     @DeleteMapping("/sessions/{sessionId}")
     @PreAuthorize("hasRole('PATIENT')")
-    public ResponseEntity<?> deleteChatSession(@PathVariable Long sessionId) {
+    public ResponseEntity<?> deleteChatSession(@PathVariable String sessionId) {
         try {
             User currentUser = authService.getCurrentUser();
             chatService.deleteChatSession(sessionId, currentUser);
@@ -136,7 +136,7 @@ public class ChatController {
      */
     @PostMapping("/sessions/{sessionId}/regenerate")
     @PreAuthorize("hasRole('PATIENT')")
-    public ResponseEntity<?> regenerateResponse(@PathVariable Long sessionId) {
+    public ResponseEntity<?> regenerateResponse(@PathVariable String sessionId) {
         try {
             User currentUser = authService.getCurrentUser();
             ChatResponse response = chatService.regenerateResponse(sessionId, currentUser);

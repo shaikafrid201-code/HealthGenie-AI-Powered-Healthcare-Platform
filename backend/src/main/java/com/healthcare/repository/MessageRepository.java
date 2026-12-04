@@ -2,8 +2,7 @@ package com.healthcare.repository;
 
 import com.healthcare.model.ChatSession;
 import com.healthcare.model.Message;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -12,13 +11,9 @@ import java.util.List;
  * Repository for Message entity operations
  */
 @Repository
-public interface MessageRepository extends JpaRepository<Message, Long> {
+public interface MessageRepository extends MongoRepository<Message, String> {
     
     List<Message> findByChatSessionOrderByCreatedAtAsc(ChatSession chatSession);
-    
-    @Query("SELECT COUNT(m) FROM Message m")
-    Long countAllMessages();
-    
-    @Query("SELECT m.content FROM Message m WHERE m.role = 'USER' ORDER BY m.createdAt DESC")
-    List<String> findRecentUserMessages();
+    default Long countAllMessages() { return count(); }
+    List<Message> findTop20ByRoleOrderByCreatedAtDesc(Message.MessageRole role);
 }

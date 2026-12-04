@@ -67,7 +67,7 @@ public class AdminController {
             stats.put("ocrProcessed", medicalReportRepository.count());
 
             // Get recent user messages for common symptoms analysis
-            List<String> recentMessages = messageRepository.findRecentUserMessages();
+            List<String> recentMessages = messageRepository.findTop20ByRoleOrderByCreatedAtDesc(com.healthcare.model.Message.MessageRole.USER).stream().map(com.healthcare.model.Message::getContent).toList();
             stats.put("recentSymptoms", analyzeCommonSymptoms(recentMessages));
 
             return ResponseEntity.ok(new ApiResponse(true, "Dashboard stats retrieved", stats));
@@ -97,7 +97,7 @@ public class AdminController {
      */
     @PutMapping("/users/{userId}/toggle-status")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?> toggleUserStatus(@PathVariable Long userId) {
+    public ResponseEntity<?> toggleUserStatus(@PathVariable String userId) {
         try {
             User user = userRepository.findById(userId)
                     .orElseThrow(() -> new RuntimeException("User not found"));
@@ -117,7 +117,7 @@ public class AdminController {
      */
     @DeleteMapping("/users/{userId}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?> deleteUser(@PathVariable Long userId) {
+    public ResponseEntity<?> deleteUser(@PathVariable String userId) {
         try {
             userRepository.deleteById(userId);
             return ResponseEntity.ok(new ApiResponse(true, "User deleted successfully"));
@@ -210,7 +210,7 @@ public class AdminController {
     @PutMapping("/appointments/{appointmentId}/status")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> updateAppointmentStatus(
-            @PathVariable Long appointmentId,
+            @PathVariable String appointmentId,
             @RequestBody Map<String, String> body) {
         try {
             Appointment appt = appointmentRepository.findById(appointmentId)
@@ -229,7 +229,7 @@ public class AdminController {
      */
     @GetMapping("/sessions/{sessionId}/messages")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?> getSessionMessages(@PathVariable Long sessionId) {
+    public ResponseEntity<?> getSessionMessages(@PathVariable String sessionId) {
         try {
             ChatSession session = chatSessionRepository.findById(sessionId)
                     .orElseThrow(() -> new RuntimeException("Session not found"));
@@ -245,7 +245,7 @@ public class AdminController {
      */
     @PutMapping("/sessions/{sessionId}/flag")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?> flagSession(@PathVariable Long sessionId) {
+    public ResponseEntity<?> flagSession(@PathVariable String sessionId) {
         try {
             ChatSession session = chatSessionRepository.findById(sessionId)
                     .orElseThrow(() -> new RuntimeException("Session not found"));

@@ -1,53 +1,44 @@
 package com.healthcare.model;
 
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
 /**
  * Appointment entity for scheduling
  */
-@Entity
-@Table(name = "appointments")
+@Document(collection = "appointments")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Appointment {
     
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
     
-    @ManyToOne
-    @JoinColumn(name = "patient_id", nullable = false)
+    @DBRef
     private User patient;
     
-    @ManyToOne
-    @JoinColumn(name = "doctor_id")
+    @DBRef
     private User doctor;
     
-    @Column(name = "appointment_date", nullable = false)
     private LocalDateTime appointmentDate;
     
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private AppointmentStatus status;
     
-    @Column(name = "reason", columnDefinition = "TEXT")
     private String reason;
     
-    @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
     
-    @Column(name = "soap_note", columnDefinition = "TEXT")
     private String soapNote;
     
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
+    @CreatedDate
     private LocalDateTime createdAt;
     
     public enum AppointmentStatus {

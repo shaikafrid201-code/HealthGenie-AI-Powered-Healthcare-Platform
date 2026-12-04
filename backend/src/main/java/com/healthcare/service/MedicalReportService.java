@@ -7,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
@@ -38,7 +37,6 @@ public class MedicalReportService {
     /**
      * Upload and process medical report
      */
-    @Transactional
     public MedicalReport uploadReport(MultipartFile file, User user) {
         try {
             // Validate file
@@ -104,7 +102,7 @@ public class MedicalReportService {
     /**
      * Get report by ID
      */
-    public MedicalReport getReportById(Long reportId, User user) {
+    public MedicalReport getReportById(String reportId, User user) {
         MedicalReport report = medicalReportRepository.findById(reportId)
                 .orElseThrow(() -> new RuntimeException("Report not found"));
 
@@ -120,8 +118,7 @@ public class MedicalReportService {
     /**
      * Delete report
      */
-    @Transactional
-    public void deleteReport(Long reportId, User user) {
+    public void deleteReport(String reportId, User user) {
         MedicalReport report = medicalReportRepository.findById(reportId)
                 .orElseThrow(() -> new RuntimeException("Report not found"));
 

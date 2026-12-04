@@ -1,6 +1,8 @@
 package com.healthcare.model;
 
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,29 +10,22 @@ import lombok.NoArgsConstructor;
 /**
  * Doctor entity — stores doctor info + location for proximity search
  */
-@Entity
-@Table(name = "doctors")
+@Document(collection = "doctors")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Doctor {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
     private String specialization;
 
-    @Column(nullable = false)
     private Double latitude;
 
-    @Column(nullable = false)
     private Double longitude;
 
-    @Column(nullable = false)
     private Boolean available = true;
 }

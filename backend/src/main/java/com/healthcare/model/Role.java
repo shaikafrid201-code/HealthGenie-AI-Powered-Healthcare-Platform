@@ -1,6 +1,8 @@
 package com.healthcare.model;
 
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,19 +10,15 @@ import lombok.NoArgsConstructor;
 /**
  * Role entity for role-based access control
  */
-@Entity
-@Table(name = "roles")
+@Document(collection = "roles")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Role {
     
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
     
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, unique = true)
     private RoleName name;
     
     public enum RoleName {

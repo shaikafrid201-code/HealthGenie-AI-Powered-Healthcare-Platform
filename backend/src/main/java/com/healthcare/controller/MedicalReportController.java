@@ -62,7 +62,7 @@ public class MedicalReportController {
      */
     @GetMapping("/{reportId}")
     @PreAuthorize("hasAnyRole('PATIENT', 'DOCTOR')")
-    public ResponseEntity<?> getReportById(@PathVariable Long reportId) {
+    public ResponseEntity<?> getReportById(@PathVariable String reportId) {
         try {
             User currentUser = authService.getCurrentUser();
             MedicalReport report = medicalReportService.getReportById(reportId, currentUser);
@@ -78,7 +78,7 @@ public class MedicalReportController {
      */
     @DeleteMapping("/{reportId}")
     @PreAuthorize("hasRole('PATIENT')")
-    public ResponseEntity<?> deleteReport(@PathVariable Long reportId) {
+    public ResponseEntity<?> deleteReport(@PathVariable String reportId) {
         try {
             User currentUser = authService.getCurrentUser();
             medicalReportService.deleteReport(reportId, currentUser);

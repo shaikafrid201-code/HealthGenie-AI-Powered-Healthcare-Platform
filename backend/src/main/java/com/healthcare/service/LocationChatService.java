@@ -190,7 +190,7 @@ public class LocationChatService {
                 .collect(Collectors.toList());
 
         if (prioritized.size() < MAX_DOCTORS) {
-            Set<Long> selectedDoctorIds = prioritized.stream()
+            Set<String> selectedDoctorIds = prioritized.stream()
                     .map(e -> e.getKey().getId())
                     .collect(Collectors.toSet());
 

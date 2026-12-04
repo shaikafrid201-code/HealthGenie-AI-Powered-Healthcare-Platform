@@ -18,7 +18,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
 import java.util.List;
@@ -42,7 +41,6 @@ public class AuthService {
     /**
      * Register a new user
      */
-    @Transactional
     public User registerUser(RegisterRequest registerRequest) {
         // Check if username exists
         if (userRepository.existsByUsername(registerRequest.getUsername())) {

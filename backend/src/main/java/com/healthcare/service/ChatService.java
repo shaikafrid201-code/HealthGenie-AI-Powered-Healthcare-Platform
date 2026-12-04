@@ -7,7 +7,6 @@ import com.healthcare.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,7 +28,6 @@ public class ChatService {
     /**
      * Create a new chat session
      */
-    @Transactional
     public ChatSession createChatSession(User user, String title) {
         ChatSession session = new ChatSession();
         session.setUser(user);
@@ -44,7 +42,6 @@ public class ChatService {
     /**
      * Process chat message and generate AI response
      */
-    @Transactional
     public ChatResponse processMessage(ChatRequest chatRequest, User user) {
         try {
             // Get or create chat session
@@ -125,7 +122,7 @@ public class ChatService {
     /**
      * Get messages for a chat session
      */
-    public List<Message> getSessionMessages(Long sessionId, User user) {
+    public List<Message> getSessionMessages(String sessionId, User user) {
         ChatSession session = chatSessionRepository.findById(sessionId)
             .orElseThrow(() -> new RuntimeException("Chat session not found"));
         
@@ -140,8 +137,7 @@ public class ChatService {
     /**
      * Delete chat session
      */
-    @Transactional
-    public void deleteChatSession(Long sessionId, User user) {
+    public void deleteChatSession(String sessionId, User user) {
         ChatSession session = chatSessionRepository.findById(sessionId)
             .orElseThrow(() -> new RuntimeException("Chat session not found"));
         
@@ -156,8 +152,7 @@ public class ChatService {
     /**
      * Regenerate last AI response
      */
-    @Transactional
-    public ChatResponse regenerateResponse(Long sessionId, User user) {
+    public ChatResponse regenerateResponse(String sessionId, User user) {
         ChatSession session = chatSessionRepository.findById(sessionId)
             .orElseThrow(() -> new RuntimeException("Chat session not found"));
         

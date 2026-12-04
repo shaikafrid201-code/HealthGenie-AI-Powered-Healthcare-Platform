@@ -42,7 +42,7 @@ public class DoctorController {
             User currentUser = authService.getCurrentUser();
             List<Appointment> appointments = appointmentRepository.findByDoctorOrderByAppointmentDateDesc(currentUser);
             // Deduplicate patients
-            Map<Long, Map<String, Object>> patientMap = new LinkedHashMap<>();
+            Map<String, Map<String, Object>> patientMap = new LinkedHashMap<>();
             for (Appointment appt : appointments) {
                 User p = appt.getPatient();
                 if (p == null) {
@@ -115,7 +115,7 @@ public class DoctorController {
      */
     @GetMapping("/patients/{patientId}")
     @PreAuthorize("hasRole('DOCTOR')")
-    public ResponseEntity<?> getPatientDetails(@PathVariable Long patientId) {
+    public ResponseEntity<?> getPatientDetails(@PathVariable String patientId) {
         try {
             User patient = userRepository.findById(patientId)
                     .orElseThrow(() -> new RuntimeException("Patient not found"));
@@ -136,7 +136,7 @@ public class DoctorController {
      */
     @GetMapping("/patients/{patientId}/reports")
     @PreAuthorize("hasRole('DOCTOR')")
-    public ResponseEntity<?> getPatientReports(@PathVariable Long patientId) {
+    public ResponseEntity<?> getPatientReports(@PathVariable String patientId) {
         try {
             User patient = userRepository.findById(patientId)
                     .orElseThrow(() -> new RuntimeException("Patient not found"));
@@ -177,7 +177,7 @@ public class DoctorController {
     @PutMapping("/appointments/{appointmentId}")
     @PreAuthorize("hasRole('DOCTOR')")
     public ResponseEntity<?> updateAppointment(
-            @PathVariable Long appointmentId,
+            @PathVariable String appointmentId,
             @RequestBody Appointment updatedAppointment
     ) {
         try {
