@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Service for AI integration — supports Ollama (local) and OpenAI
+ * Service for AI integration — supports Groq, Ollama (local), and OpenAI
  */
 @Service
 @Slf4j
@@ -29,6 +29,13 @@ public class OpenAIService {
 
     @Value("${openai.model}")
     private String openAiModel;
+
+    // Groq uses an OpenAI-compatible chat completions API.
+    @Value("${groq.api.key:}")
+    private String groqApiKey;
+
+    @Value("${groq.model:openai/gpt-oss-120b}")
+    private String groqModel;
 
     // Ollama config
     @Value("${ollama.enabled:false}")
@@ -260,13 +267,22 @@ public class OpenAIService {
     }
 
     /**
-     * Call AI API — routes to Ollama (local) or OpenAI based on config
+     * Prefer Groq when configured, then use Ollama and OpenAI as fallbacks.
      */
     private String callOpenAI(List<Map<String, String>> messages) throws Exception {
         return callOpenAI(messages, 600);
     }
 
     private String callOpenAI(List<Map<String, String>> messages, int maxTokens) throws Exception {
+        if (groqApiKey != null && !groqApiKey.isBlank()) {
+            return callChatCompletions(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    groqModel,
+                    messages,
+                    maxTokens,
+                    groqApiKey);
+        }
+
         if (ollamaEnabled) {
             try {
                 return callChatCompletions(
